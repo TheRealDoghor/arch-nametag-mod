@@ -3,7 +3,9 @@
 	"package": "net.archlauncher.nametag.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"PlayerNameMixin"
+		"PlayerNameMixin",
+		"PlayerTabOverlayMixin",
+		"MinecraftTickMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

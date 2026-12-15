@@ -22,6 +22,26 @@ public final class ArchUsers {
 		return id != null && users.contains(id);
 	}
 
+	/** UUID of a PlayerInfo (tab list entry). Done by reflection so it works whatever the profile class is called in this Minecraft version. */
+	private static volatile java.lang.reflect.Method getProfile, idOf;
+
+	public static UUID uuidOf(Object playerInfo) {
+		try {
+			if (getProfile == null) getProfile = playerInfo.getClass().getMethod("getProfile");
+			Object profile = getProfile.invoke(playerInfo);
+			if (profile == null) return null;
+			if (idOf == null) {
+				java.lang.reflect.Method m;
+				try { m = profile.getClass().getMethod("id"); } catch (NoSuchMethodException e) { m = profile.getClass().getMethod("getId"); }
+				idOf = m;
+			}
+			Object id = idOf.invoke(profile);
+			return id instanceof UUID u ? u : null;
+		} catch (Throwable t) {
+			return null;
+		}
+	}
+
 	static void start() {
 		Thread t = new Thread(() -> {
 			Path file = FabricLoader.getInstance().getGameDir().resolve("arch-users.json");
