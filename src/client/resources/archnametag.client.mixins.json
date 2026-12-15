@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "net.archlauncher.nametag.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"PlayerNameMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

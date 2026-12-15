@@ -1,0 +1,5 @@
+{
+	"providers": [
+		{ "type": "bitmap", "file": "archnametag:font/logo.png", "ascent": 8, "height": 9, "chars": [""] }
+	]
+}

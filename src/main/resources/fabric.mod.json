@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "archnametag",
+	"version": "${version}",
+	"name": "Arch Nametag",
+	"description": "Shows the Arch Launcher logo next to the names of players who use Arch Launcher.",
+	"authors": ["Arch Launcher"],
+	"license": "CC0-1.0",
+	"icon": "assets/archnametag/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["net.archlauncher.nametag.ArchNametagClient"]
+	},
+	"mixins": [
+		{
+			"config": "archnametag.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25"
+	}
+}
