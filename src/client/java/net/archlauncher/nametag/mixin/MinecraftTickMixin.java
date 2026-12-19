@@ -13,5 +13,6 @@ public abstract class MinecraftTickMixin {
 	@Inject(method = "tick", at = @At("HEAD"), require = 0)
 	private void arch$tick(CallbackInfo ci) {
 		ArchHitbox.tick(this);
+		net.archlauncher.nametag.ArchPvp.tick(this);
 	}
 }

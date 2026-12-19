@@ -35,7 +35,7 @@ public final class ArchHitbox {
 		}
 	}
 
-	private static long windowHandle(Object mc) throws Exception {
+	static long windowHandle(Object mc) throws Exception {
 		Object window = null;
 		for (Method m : mc.getClass().getMethods()) {
 			if (m.getParameterCount() == 0 && m.getName().equals("getWindow")) { window = m.invoke(mc); break; }
@@ -52,7 +52,7 @@ public final class ArchHitbox {
 	}
 
 	/** True while any menu, chat box or inventory is open, so typing an H never toggles anything. */
-	private static boolean screenOpen(Object mc) throws Exception {
+	static boolean screenOpen(Object mc) throws Exception {
 		Field f = null;
 		for (Class<?> c = mc.getClass(); c != null && f == null; c = c.getSuperclass()) {
 			for (Field x : c.getDeclaredFields()) {
